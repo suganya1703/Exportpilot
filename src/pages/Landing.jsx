@@ -38,24 +38,24 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-white">
       {/* ── Hero ── */}
-      <section className="gradient-hero pt-28 pb-20 px-4 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-orange-50 via-amber-50 to-white pt-28 pb-20 px-4 relative overflow-hidden">
         {/* Decorative blobs */}
-        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-saffron-400/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-navy-400/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center relative">
           {/* Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/80 text-sm font-medium mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-saffron-200 text-saffron-700 text-sm font-medium mb-6 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Powered by AI · Built for Bharat
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy-900 leading-tight mb-6">
             Your AI Co-Pilot for{' '}
-            <span className="text-saffron-400">Global Trade</span>
+            <span className="text-saffron-600">Global Trade</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+          <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
             Turn any Indian product into an export-ready listing in minutes — not months.
             From HS codes to multilingual catalogs, ExportPilot AI handles every step so you can focus on growing your business.
           </p>
@@ -71,7 +71,7 @@ export default function Landing() {
             </button>
             <button
               onClick={() => setActivePage('dashboard')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-lg rounded-2xl border border-white/30 transition-all duration-200"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-navy-50 text-navy-700 font-semibold text-lg rounded-2xl border border-navy-200 transition-all duration-200"
             >
               View Dashboard
             </button>
@@ -80,8 +80,8 @@ export default function Landing() {
           {/* Trust badges */}
           <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
             {['APEDA Partner', 'DGFT Compliant', 'Make in India', 'ISO 27001 Secured'].map(badge => (
-              <div key={badge} className="flex items-center gap-1.5 text-white/60 text-xs">
-                <IconShield className="w-3.5 h-3.5 text-emerald-400" />
+              <div key={badge} className="flex items-center gap-1.5 text-slate-500 text-xs">
+                <IconShield className="w-3.5 h-3.5 text-emerald-500" />
                 {badge}
               </div>
             ))}
@@ -235,12 +235,12 @@ export default function Landing() {
       </section>
 
       {/* ── Final CTA ── */}
-      <section className="py-20 px-4 gradient-hero">
+      <section className="py-20 px-4 bg-gradient-to-b from-amber-50 to-orange-100">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">
             Ready to Take Your Products Global?
           </h2>
-          <p className="text-slate-300 text-lg mb-8">
+          <p className="text-slate-600 text-lg mb-8">
             Join 12,400+ Indian exporters already using ExportPilot AI. Start for free — no credit card required.
           </p>
           <button
