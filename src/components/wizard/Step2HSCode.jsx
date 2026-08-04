@@ -12,7 +12,7 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../context/AppContext'
 import { HS_CODE_DATA } from '../../data/mockData'
-import { suggestHSCode, hasApiKey } from '../../services/gemini'
+import { suggestHSCode, hasApiKey } from '../../services/groq'
 import { IconCheck, IconArrowRight, IconInfo, IconEdit, IconZap } from '../ui/Icons'
 
 // ── Loading animation ─────────────────────────────────────────
@@ -49,7 +49,7 @@ function AILoader({ isLive }) {
       <div className="text-center space-y-1.5">
         <div className="flex items-center justify-center gap-2">
           <h3 className="text-lg font-bold text-navy-900">
-            {isLive ? 'Gemini AI Analyzing Your Product' : 'AI Analyzing Your Product'}
+            {isLive ? 'Groq AI Analyzing Your Product' : 'AI Analyzing Your Product'}
           </h3>
           {isLive && (
             <span className="text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full animate-pulse">
@@ -217,7 +217,7 @@ export default function Step2HSCode() {
         <div>
           <h1 className="text-2xl font-extrabold text-navy-900 mb-1">AI HS Code Suggestion</h1>
           <p className="text-slate-500 text-sm">
-            Based on your product details, {isLive ? 'Gemini AI' : 'our AI'} has identified the best matching Harmonized System code.
+            Based on your product details, {isLive ? 'Groq AI' : 'our AI'} has identified the best matching Harmonized System code.
           </p>
         </div>
         {/* Live / Demo badge */}
@@ -227,7 +227,7 @@ export default function Step2HSCode() {
             : 'bg-amber-50 border-amber-200 text-amber-700'
         }`}>
           <span className={`w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}`} />
-          {isLive ? 'Gemini AI — Live' : 'Demo Mode'}
+          {isLive ? 'Groq AI — Live' : 'Demo Mode'}
         </div>
       </div>
 
@@ -249,7 +249,7 @@ export default function Step2HSCode() {
                   <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Primary Match</span>
                   {isLive && !error && (
                     <span className="px-2 py-0.5 rounded-full bg-navy-100 text-navy-700 text-xs font-bold flex items-center gap-1">
-                      <IconZap className="w-3 h-3 text-saffron-500" /> Gemini
+                      <IconZap className="w-3 h-3 text-saffron-500" /> Groq
                     </span>
                   )}
                 </div>

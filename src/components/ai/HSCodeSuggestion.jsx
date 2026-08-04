@@ -2,11 +2,11 @@
  * HSCodeSuggestion.jsx
  *
  * Standalone AI-powered HS Code suggestion panel.
- * Uses Google Gemini 1.5 Flash when VITE_GEMINI_API_KEY is set;
+ * Uses Groq (llama-3.1-8b-instant) when VITE_GROQ_API_KEY is set;
  * falls back gracefully to the existing mock data otherwise.
  */
 import React, { useState } from 'react'
-import { suggestHSCode, hasApiKey } from '../../services/gemini'
+import { suggestHSCode, hasApiKey } from '../../services/groq'
 import { HS_CODE_DATA, CATEGORIES } from '../../data/mockData'
 import { IconZap, IconInfo, IconEdit, IconCheck } from '../ui/Icons'
 
@@ -18,14 +18,15 @@ function Spinner() {
       <div className="relative w-20 h-20">
         <div className="absolute inset-0 rounded-full border-4 border-slate-200" />
         <div className="absolute inset-0 rounded-full border-4 border-t-saffron-500 border-r-transparent border-b-transparent border-l-transparent animate-spin" />
-        <div className="absolute inset-2 rounded-full border-4 border-t-navy-600 border-r-transparent border-b-transparent border-l-transparent animate-spin" style={{ animationDirection: 'reverse', animationDuration: '1.4s' }} />
+        <div className="absolute inset-2 rounded-full border-4 border-t-navy-600 border-r-transparent border-b-transparent border-l-transparent animate-spin"
+          style={{ animationDirection: 'reverse', animationDuration: '1.4s' }} />
         <div className="absolute inset-0 flex items-center justify-center">
           <IconZap className="w-7 h-7 text-saffron-500" />
         </div>
       </div>
       <div className="text-center space-y-1">
-        <p className="font-bold text-navy-900">AI Analyzing Your Product…</p>
-        <p className="text-sm text-slate-400">Gemini is matching against 8,000+ HS codes</p>
+        <p className="font-bold text-navy-900">Groq AI Analyzing Your Product…</p>
+        <p className="text-sm text-slate-400">Matching against 8,000+ HS codes via Llama 3.1</p>
       </div>
     </div>
   )
@@ -39,8 +40,7 @@ function ConfidenceRing({ pct }) {
     <div className="relative w-20 h-20 flex-shrink-0">
       <svg viewBox="0 0 64 64" className="w-20 h-20 -rotate-90">
         <circle cx="32" cy="32" r={r} fill="none" stroke="#e2e8f0" strokeWidth="5" />
-        <circle
-          cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="5"
+        <circle cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={circ}
           strokeDashoffset={circ * (1 - pct / 100)}
@@ -63,13 +63,13 @@ function ErrorBanner({ message, onDismiss }) {
       <div className="flex-1 min-w-0">
         {isNoKey ? (
           <>
-            <p className="font-bold text-rose-700 text-sm">Gemini API key not configured</p>
+            <p className="font-bold text-rose-700 text-sm">Groq API key not configured</p>
             <p className="text-xs text-rose-600 mt-1 leading-relaxed">
               Add your key to <code className="bg-rose-100 px-1 rounded">.env</code> as{' '}
-              <code className="bg-rose-100 px-1 rounded">VITE_GEMINI_API_KEY=your_key</code>, then restart the dev server.{' '}
-              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer"
+              <code className="bg-rose-100 px-1 rounded">VITE_GROQ_API_KEY=gsk_…</code>, then restart the dev server.{' '}
+              <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer"
                 className="underline font-semibold hover:text-rose-800">
-                Get a free key →
+                Get a free Groq key →
               </a>
             </p>
           </>
@@ -93,11 +93,11 @@ function ResultCard({ result, onAccept, accepted }) {
       <div className={`card border-2 transition-all duration-300 ${accepted ? 'border-emerald-400 bg-emerald-50' : 'border-navy-200'}`}>
         <div className="flex items-start gap-5 mb-4">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Suggested HS Code</span>
               <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">Primary Match</span>
               <span className="px-2 py-0.5 bg-navy-100 text-navy-700 text-xs font-bold rounded-full flex items-center gap-1">
-                <IconZap className="w-3 h-3 text-saffron-500" /> Gemini AI
+                <IconZap className="w-3 h-3 text-saffron-500" /> Groq AI
               </span>
             </div>
             <p className="text-5xl font-extrabold text-navy-800 font-mono tracking-widest leading-none mb-2">
@@ -107,7 +107,6 @@ function ResultCard({ result, onAccept, accepted }) {
           <ConfidenceRing pct={result.confidence} />
         </div>
 
-        {/* Explanation */}
         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-5">
           <div className="flex gap-2">
             <IconInfo className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
@@ -115,7 +114,6 @@ function ResultCard({ result, onAccept, accepted }) {
           </div>
         </div>
 
-        {/* Accept button */}
         <button
           onClick={onAccept}
           disabled={accepted}
@@ -160,7 +158,7 @@ function ResultCard({ result, onAccept, accepted }) {
       {/* Market suggestions */}
       {result.markets?.length > 0 && (
         <div>
-          <p className="text-sm font-semibold text-slate-600 mb-2">🌍 Suggested Export Markets</p>
+          <p className="text-sm font-semibold text-slate-600 mb-2">🌍 AI-Suggested Export Markets</p>
           <div className="grid sm:grid-cols-3 gap-3">
             {result.markets.map((m, i) => (
               <div key={m.country} className="card py-3 px-4 border border-slate-100">
@@ -192,7 +190,7 @@ function getMockResult(category) {
     confidence:  d.primary.confidence,
     explanation: d.explanation,
     alternates:  d.alternates,
-    markets:     [],  // markets are shown via Step 5 in mock mode
+    markets:     [],
   }
 }
 
@@ -227,16 +225,16 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
       if (apiKeyAvailable) {
         res = await suggestHSCode(form)
       } else {
-        // Graceful mock fallback — simulate delay so UX matches real API
-        await new Promise(r => setTimeout(r, 2200))
+        await new Promise(r => setTimeout(r, 2000))
         res = getMockResult(form.category || 'Other')
       }
       setResult(res)
     } catch (err) {
-      const msg = err.message?.includes('NO_API_KEY') ? 'NO_API_KEY'
-        : err.message?.includes('API_KEY_INVALID')    ? 'Invalid API key. Check your VITE_GEMINI_API_KEY in .env.'
-        : err.message?.includes('quota')              ? 'Quota exceeded. Wait a moment or check your Gemini plan.'
-        : err.message?.includes('PARSE_ERROR')        ? 'AI returned an unexpected format. Try again.'
+      const msg =
+        err.message?.includes('NO_API_KEY')   ? 'NO_API_KEY'
+        : err.message?.includes('401')        ? 'Invalid API key. Check VITE_GROQ_API_KEY in .env.'
+        : err.message?.includes('429')        ? 'Rate limit hit — wait a moment and try again.'
+        : err.message?.includes('PARSE_ERROR')? 'AI returned an unexpected format. Try again.'
         : `Unexpected error: ${err.message}`
       setError(msg)
     } finally {
@@ -251,12 +249,12 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
 
   return (
     <div className="space-y-6">
-      {/* Header with live/mock badge */}
+      {/* Header */}
       <div className="flex items-start gap-3 justify-between">
         <div>
           <h2 className="text-2xl font-extrabold text-navy-900">AI HS Code Suggestion</h2>
           <p className="text-slate-500 text-sm mt-0.5">
-            Describe your product and the AI will identify the correct Harmonized System code.
+            Describe your product and Groq AI will identify the correct Harmonized System code instantly.
           </p>
         </div>
         <div className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${
@@ -265,37 +263,34 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
             : 'bg-amber-50 border-amber-200 text-amber-700'
         }`}>
           <span className={`w-2 h-2 rounded-full ${apiKeyAvailable ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}`} />
-          {apiKeyAvailable ? 'Gemini AI — Live' : 'Demo Mode'}
+          {apiKeyAvailable ? 'Groq AI — Live' : 'Demo Mode'}
         </div>
       </div>
 
-      {/* API key notice (only shown in demo mode) */}
+      {/* Key notice */}
       {!apiKeyAvailable && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-2">
           <span className="text-amber-500 flex-shrink-0">🔑</span>
           <div className="text-xs text-amber-700 leading-relaxed">
-            <span className="font-bold">Demo mode</span> — add your Gemini API key to <code className="bg-amber-100 px-1 rounded">.env</code> to get real AI responses.{' '}
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer"
+            <span className="font-bold">Demo mode</span> — add your Groq API key to{' '}
+            <code className="bg-amber-100 px-1 rounded">.env</code> as{' '}
+            <code className="bg-amber-100 px-1 rounded">VITE_GROQ_API_KEY=gsk_…</code> to get real AI responses.{' '}
+            <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer"
                className="underline font-semibold hover:text-amber-900">
-              Get a free key at Google AI Studio →
+              Get a free Groq key →
             </a>
           </div>
         </div>
       )}
 
-      {/* Input form */}
+      {/* Form */}
       <div className="card space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <label className="form-label">Product Name <span className="text-saffron-500">*</span></label>
-            <input
-              className="form-input"
-              placeholder="e.g. Handwoven Cotton Sarees"
-              value={form.name}
-              onChange={e => set('name', e.target.value)}
-            />
+            <input className="form-input" placeholder="e.g. Handwoven Cotton Sarees"
+              value={form.name} onChange={e => set('name', e.target.value)} />
           </div>
-
           <div>
             <label className="form-label">Category <span className="text-slate-400 font-normal text-xs">(helps AI)</span></label>
             <select className="form-input" value={form.category} onChange={e => set('category', e.target.value)}>
@@ -303,17 +298,11 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
               {CATEGORIES.map(c => <option key={c}>{c}</option>)}
             </select>
           </div>
-
           <div>
             <label className="form-label">Origin / State <span className="text-slate-400 font-normal text-xs">(optional)</span></label>
-            <input
-              className="form-input"
-              placeholder="e.g. Tamil Nadu"
-              value={form.origin}
-              onChange={e => set('origin', e.target.value)}
-            />
+            <input className="form-input" placeholder="e.g. Tamil Nadu"
+              value={form.origin} onChange={e => set('origin', e.target.value)} />
           </div>
-
           <div className="sm:col-span-2">
             <label className="form-label flex items-center gap-1.5">
               Product Description <span className="text-saffron-500">*</span>
@@ -324,13 +313,9 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
                 </span>
               </span>
             </label>
-            <textarea
-              className="form-input resize-none"
-              rows={4}
-              placeholder="Describe the product in detail — raw materials, manufacturing process, intended use, certifications, special features…"
-              value={form.description}
-              onChange={e => set('description', e.target.value)}
-            />
+            <textarea className="form-input resize-none" rows={4}
+              placeholder="Describe the product in detail — raw materials, manufacturing process, intended use, certifications…"
+              value={form.description} onChange={e => set('description', e.target.value)} />
           </div>
         </div>
 
@@ -339,43 +324,31 @@ export default function HSCodeSuggestion({ prefill, onAccepted }) {
           <p className="text-xs text-slate-400 mb-2 font-medium">Quick fill with a sample:</p>
           <div className="flex flex-wrap gap-2">
             {[
-              { name: 'Organic Turmeric Powder', category: 'Food Processing & Spices', origin: 'Kerala', description: 'Sun-dried organic turmeric powder with curcumin content ≥5%, cold-ground, FSSAI licensed, APEDA registered, packed in food-grade HDPE bags. Used as a spice and functional food ingredient.' },
-              { name: 'Handwoven Cotton Sarees', category: 'Textiles & Garments', origin: 'Tamil Nadu', description: 'Traditional handloom cotton sarees woven on a pit loom using 100% organic cotton yarn. Natural dyes. 6-yard length. Certified by Handloom Mark India. Weighs ~180 g/m².' },
-              { name: 'Brass Dhokra Figurines', category: 'Handicrafts', origin: 'Chhattisgarh', description: 'Handcrafted decorative brass figurines made using the ancient Dhokra lost-wax casting technique. Each piece is unique, signed by the artisan. GI Tag certified. Used as home décor and gifting items.' },
+              { name: 'Organic Turmeric Powder', category: 'Food Processing & Spices', origin: 'Kerala',
+                description: 'Sun-dried organic turmeric powder with curcumin content ≥5%, cold-ground, FSSAI licensed, APEDA registered, packed in food-grade HDPE bags.' },
+              { name: 'Handwoven Cotton Sarees', category: 'Textiles & Garments', origin: 'Tamil Nadu',
+                description: 'Traditional handloom cotton sarees woven on a pit loom using 100% organic cotton yarn. Natural dyes. 6-yard. Certified by Handloom Mark India. ~180 g/m².' },
+              { name: 'Brass Dhokra Figurines', category: 'Handicrafts', origin: 'Chhattisgarh',
+                description: 'Handcrafted decorative brass figurines using ancient Dhokra lost-wax casting. Each piece is unique, GI Tag certified. Used as home décor and gifting.' },
             ].map(q => (
-              <button
-                key={q.name}
-                onClick={() => setForm(q)}
-                className="px-3 py-1.5 text-xs font-medium bg-navy-50 border border-navy-200 text-navy-700 rounded-xl hover:bg-navy-100 transition-colors"
-              >
+              <button key={q.name} onClick={() => setForm(q)}
+                className="px-3 py-1.5 text-xs font-medium bg-navy-50 border border-navy-200 text-navy-700 rounded-xl hover:bg-navy-100 transition-colors">
                 {q.name}
               </button>
             ))}
           </div>
         </div>
 
-        <button
-          onClick={handleSubmit}
-          disabled={!canSubmit}
-          className="w-full py-4 bg-navy-700 hover:bg-navy-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2 text-sm active:scale-[0.99]"
-        >
+        <button onClick={handleSubmit} disabled={!canSubmit}
+          className="w-full py-4 bg-navy-700 hover:bg-navy-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2 text-sm">
           <IconZap className="w-5 h-5 text-saffron-300" />
-          {apiKeyAvailable ? 'Analyze with Gemini AI' : 'Analyze with AI (Demo)'}
+          {apiKeyAvailable ? 'Analyze with Groq AI' : 'Analyze with AI (Demo)'}
         </button>
       </div>
 
-      {/* Loading */}
       {loading && <div className="card"><Spinner /></div>}
-
-      {/* Error */}
-      {error && !loading && (
-        <ErrorBanner message={error} onDismiss={() => setError(null)} />
-      )}
-
-      {/* Result */}
-      {result && !loading && !error && (
-        <ResultCard result={result} onAccept={handleAccept} accepted={accepted} />
-      )}
+      {error && !loading && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
+      {result && !loading && !error && <ResultCard result={result} onAccept={handleAccept} accepted={accepted} />}
     </div>
   )
 }
