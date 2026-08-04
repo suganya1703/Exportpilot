@@ -10,6 +10,7 @@ import ProfileSection from '../components/dashboard/ProfileSection'
 import CalculatorSection from '../components/dashboard/CalculatorSection'
 import ComplianceSection from '../components/dashboard/ComplianceSection'
 import BuyersSection from '../components/dashboard/BuyersSection'
+import AISection from '../components/dashboard/AISection'
 
 const SECTIONS = {
   overview:    OverviewSection,
@@ -21,6 +22,7 @@ const SECTIONS = {
   calculator:  CalculatorSection,
   compliance:  ComplianceSection,
   buyers:      BuyersSection,
+  ai:          AISection,
   settings:    ProfileSection,
   profile:     ProfileSection,
 }

@@ -3,11 +3,12 @@ import { useApp } from '../../context/AppContext'
 import {
   IconHome, IconPackage, IconFileText, IconGlobe,
   IconBarChart, IconSettings, IconUser, IconPlus,
-  IconLayers, IconTrendingUp, IconShield, IconAward
+  IconLayers, IconTrendingUp, IconShield, IconAward, IconZap
 } from '../ui/Icons'
 
 const NAV_ITEMS = [
   { id: 'overview',   label: 'Overview',         icon: IconHome },
+  { id: 'ai',         label: 'AI HS Code',        icon: IconZap },
   { id: 'products',   label: 'My Products',       icon: IconPackage },
   { id: 'documents',  label: 'Documents Vault',   icon: IconFileText },
   { id: 'markets',    label: 'Market Insights',   icon: IconGlobe },
@@ -78,6 +79,11 @@ export default function Sidebar() {
             >
               <Icon className={`w-4 h-4 flex-shrink-0 ${activeSection === id ? 'text-navy-600' : 'text-slate-400'}`} />
               <span>{label}</span>
+              {id === 'ai' && (
+                <span className="ml-auto text-xs font-bold bg-saffron-100 text-saffron-600 px-1.5 py-0.5 rounded-full">
+                  AI
+                </span>
+              )}
               {id === 'products' && (
                 <span className="ml-auto text-xs font-semibold bg-navy-100 text-navy-600 px-1.5 py-0.5 rounded-full">
                   {products.length}

@@ -1,0 +1,23 @@
+# ClearScan AI — Requirements
+# Install: pip install -r requirements.txt
+
+# Deep learning
+torch==2.3.1
+torchvision==0.18.1
+
+# Image I/O and processing
+opencv-python==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+
+# Augmentations
+albumentations==1.4.11
+
+# Metrics
+scikit-image==0.24.0
+
+# Demo app
+streamlit==1.37.1
+
+# Progress bar
+tqdm==4.66.5
